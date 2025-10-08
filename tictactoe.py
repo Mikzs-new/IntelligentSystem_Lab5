@@ -86,12 +86,20 @@ class TicTacToe:
                 self.values[i] = c
                 return i
 
-        while True:
-            rand = random.randint(0, 8)
-            if self.checker(rand):
-                continue
-            self.values[rand] = c
-            return rand
+        corners = [0, 2, 6, 8]
+        edges = [1, 3, 5, 7]
+        random.shuffle(corners)
+        random.shuffle(edges)
+
+        for corner in corners:
+            if self.values[corner] == ' ':
+                self.values[corner] = c
+                return corner
+        for edge in edges:
+            if self.values[edge] == ' ':
+                self.values[edge] = c
+                return corner
+
 
     def play(self, players):
         global player1, player2
@@ -111,13 +119,13 @@ class TicTacToe:
             check = self.check_win()
             if check == 1:
                 print("X: Player 1 wins the game!")
-                break
+                return 0
             elif check == 2:
                 print("O: Player 2 wins the game!")
-                break
+                return 1
             elif check == 3:
                 print("XO: It's a draw!")
-                break
+                return 2
             print("Moves: ", moves)
             if moves % 2 == 0:
                 if player1 == "player1":
@@ -142,5 +150,28 @@ class TicTacToe:
             moves += 1
 
 if __name__ == '__main__':
-    tictactoe = TicTacToe()
-    tictactoe.play(0)
+    games = []
+    for count in range(20):
+        print("Game: ", count + 1)
+        tictactoe = TicTacToe()
+        win = tictactoe.play(2)
+        if win == 0:
+            games.append([f"Game {count + 1}", "Player 1"])
+        elif win == 1:
+            games.append([f"Game {count + 1}", "Player 2"])
+        else:
+            games.append([f"Game {count + 1}", "Draw"])
+    print(games)
+    x_wins = 0
+    o_wins = 0
+    draws = 0
+    for game in games:
+        if game[1] == 'Player 1':
+            x_wins += 1
+        elif game[1] == 'Player 2':
+            o_wins += 1
+        else:
+            draws += 1
+    print(f"X win rate: {x_wins / 20 * 100}%")
+    print(f"O win rate: {o_wins / 20 * 100}%")
+    print(f"Draw rate: {draws / 20 * 100}%")
